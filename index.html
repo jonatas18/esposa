@@ -91,9 +91,28 @@ footer strong{font-size:32px}
 @keyframes hero-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.scroll-reveal,.memory.scroll-reveal,.hero .hero-copy{opacity:1;transform:none;animation:none;transition:none}}
 
+
+/* Mais animação */
+.hero img{animation:hero-zoom 18s ease-in-out infinite alternate}
+@keyframes hero-zoom{from{transform:scale(1.01)}to{transform:scale(1.09)}}
+.heart,.top span:last-child{display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}36%{transform:scale(1.18)}48%{transform:scale(1)}}
+.memory img{animation:floaty 7s ease-in-out infinite}
+.memory:nth-child(even) img{animation-delay:-3.5s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.letter:before{animation:heartbeat 1.8s ease-in-out infinite}
+button{animation:pulse-btn 2.4s ease-in-out infinite}
+@keyframes pulse-btn{0%,100%{box-shadow:0 8px 20px #873b4926}50%{box-shadow:0 10px 34px #873b4955}}
+#secret{animation:secret-in .9s ease both}
+@keyframes secret-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.hearts span{position:absolute;bottom:-40px;color:#c96f7d;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.75}90%{opacity:.55}100%{transform:translateY(-110vh) rotate(28deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero img,.heart,.top span:last-child,.memory img,.letter:before,button,#secret,.hearts span{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="hearts" aria-hidden="true"><span style="left:2%;font-size:13px;animation-duration:11s;animation-delay:-0.0s">❤</span><span style="left:39%;font-size:20px;animation-duration:14s;animation-delay:-2.7s">♡</span><span style="left:76%;font-size:27px;animation-duration:17s;animation-delay:-5.4s">♡</span><span style="left:17%;font-size:16px;animation-duration:11s;animation-delay:-8.1s">❤</span><span style="left:54%;font-size:23px;animation-duration:14s;animation-delay:-10.8s">♡</span><span style="left:91%;font-size:30px;animation-duration:17s;animation-delay:-13.5s">♡</span><span style="left:32%;font-size:19px;animation-duration:11s;animation-delay:-2.2s">❤</span><span style="left:69%;font-size:26px;animation-duration:14s;animation-delay:-4.9s">♡</span><span style="left:10%;font-size:15px;animation-duration:17s;animation-delay:-7.6s">♡</span><span style="left:47%;font-size:22px;animation-duration:11s;animation-delay:-10.3s">❤</span><span style="left:84%;font-size:29px;animation-duration:14s;animation-delay:-13.0s">♡</span><span style="left:25%;font-size:18px;animation-duration:17s;animation-delay:-1.7s">♡</span><span style="left:62%;font-size:25px;animation-duration:11s;animation-delay:-4.4s">❤</span><span style="left:3%;font-size:14px;animation-duration:14s;animation-delay:-7.1s">♡</span><span style="left:40%;font-size:21px;animation-duration:17s;animation-delay:-9.8s">♡</span><span style="left:77%;font-size:28px;animation-duration:11s;animation-delay:-12.5s">❤</span><span style="left:18%;font-size:17px;animation-duration:14s;animation-delay:-1.2s">♡</span><span style="left:55%;font-size:24px;animation-duration:17s;animation-delay:-3.9s">♡</span></div>
 <main class="wrap">
   <header class="top"><span>Uma história de amor</span><span>♡</span></header>
   <section class="hero">
