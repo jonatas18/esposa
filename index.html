@@ -109,6 +109,14 @@ button{animation:pulse-btn 2.4s ease-in-out infinite}
 .hearts span{position:absolute;bottom:-40px;color:#c96f7d;opacity:0;animation:rise linear infinite}
 @keyframes rise{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.75}90%{opacity:.55}100%{transform:translateY(-110vh) rotate(28deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero img,.heart,.top span:last-child,.memory img,.letter:before,button,#secret,.hearts span{animation:none!important}}
+
+/* Fotos em tela cheia */
+.memory img,.hero img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,10,12,.94);display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox.open{display:flex;animation:secret-in .35s ease both}
+.lightbox img{max-width:100%;max-height:92dvh;object-fit:contain;border-radius:6px;box-shadow:0 24px 70px #000a}
+.lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#2b171bcc;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;animation:none}
+.lightbox-close:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -177,6 +185,17 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealTargets.forEach(el => el.classList.add('is-visible'));
 }
 
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto em tela cheia"><button class="lightbox-close" id="lightboxClose" aria-label="Sair">✕</button><img id="lightboxImg" alt=""></div>
+<script>
+(function(){var box=document.getElementById('lightbox'),img=document.getElementById('lightboxImg'),close=document.getElementById('lightboxClose');
+function open(src,alt){img.src=src;img.alt=alt||'';box.classList.add('open');document.body.style.overflow='hidden'}
+function shut(){box.classList.remove('open');img.src='';document.body.style.overflow=''}
+document.querySelectorAll('.memory img,.hero img').forEach(function(el){el.addEventListener('click',function(){open(el.src,el.alt)})});
+close.addEventListener('click',shut);
+box.addEventListener('click',function(e){if(e.target===box)shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+})();
 </script>
 </body>
 </html>
