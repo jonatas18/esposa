@@ -117,6 +117,30 @@ button{animation:pulse-btn 2.4s ease-in-out infinite}
 .lightbox img{max-width:100%;max-height:92dvh;object-fit:contain;border-radius:6px;box-shadow:0 24px 70px #000a}
 .lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#2b171bcc;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;animation:none}
 .lightbox-close:active{transform:scale(.94)}
+
+/* Rolagem leve + vertical */
+html{scroll-behavior:auto}
+body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
+.hearts span{will-change:transform,opacity}
+.hero img{will-change:transform}
+.memory img{animation:none;will-change:auto}
+.scroll-reveal{transition:opacity .55s ease,transform .55s ease}
+@media(max-width:520px){
+ .wrap{padding-left:14px;padding-right:14px;padding-bottom:48px}
+ .hero{min-height:min(640px,82svh)}
+ h1{font-size:clamp(38px,11vw,54px)}
+ .hero-copy p{font-size:16px}
+ .intro{padding:54px 2px 40px}
+ .intro p{font-size:16.5px;line-height:1.7}
+ .gallery{grid-template-columns:1fr 1fr;gap:20px 11px}
+ .memory:nth-child(even){margin-top:26px}
+ .memory figcaption{font-size:13.5px}
+ .letter{margin-top:54px;padding:38px 18px}
+ .letter p{font-size:16.5px;line-height:1.75}
+ button{width:100%;max-width:340px;padding:16px 20px}
+ footer{padding-top:48px}
+}
+@media(max-width:360px){.gallery{gap:16px 9px}h1{font-size:36px}.hero{min-height:560px}}
 </style>
 </head>
 <body>
